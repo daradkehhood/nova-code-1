@@ -1367,12 +1367,12 @@ body {
 @media (max-width: 768px) {
     .nav-menu {
         position: fixed;
-        top: 100%;
+        top: 0;
         left: 0;
         width: 100%;
         background: white;
         flex-direction: column;
-        padding: 2rem;
+        padding: 5rem 2rem 2rem;
         box-shadow: var(--shadow-lg);
         transform: translateY(-100%);
         transition: transform var(--transition-normal);
@@ -2862,7 +2862,10 @@ document.addEventListener('mousemove', (e) => {
         const x = e.clientX - rect.left - rect.width / 2;
         const y = e.clientY - rect.top - rect.height / 2;
         
-        element.style.transform += ` translate(${x * 0.01}px, ${y * 0.01}px)`;
+        const speed = element.getAttribute('data-speed') || 1;
+        const scrolled = window.pageYOffset;
+        const yPos = -(scrolled * speed * 0.1);
+        element.style.transform = `translateY(${yPos}px) translate(${x * 0.01}px, ${y * 0.01}px)`;
     });
 });
 
@@ -2950,7 +2953,7 @@ style.textContent = `
     }
     
     .project-details {
-        padding: 2rem;
+        padding: 5rem 2rem 2rem;
     }
     
     .project-header {
